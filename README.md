@@ -41,3 +41,20 @@
 5. **[🔄 Sisteme Dinamice](https://github.com/ClownsAreCreepy/UBB-Info-Romana/tree/main/An%201%20Sem%202/Sisteme%20dinamice)**
 
 6. **[🗃️ Structuri de Date si Algoritmi](https://github.com/ClownsAreCreepy/UBB-Info-Romana/tree/main/An%201%20Sem%202/Structuri%20de%20date%20si%20algoritmi)**
+
+---
+
+### 📘 Semestrul 3
+
+1. **[🏗️ Baze de Date](https://github.com/ClownsAreCreepy/UBB-Info-Romana/tree/main/An%202%20Sem%201/Baze%20de%20Date)**  
+   *(SQL)*
+
+2. **[🧮 Metode Avansate De Programare](https://github.com/ClownsAreCreepy/UBB-Info-Romana/tree/main/An%202%20Sem%201/Metode%20Avansate%20de%20Programare)**    
+   *(Java)*
+
+3. **[💯 Probabilitati si Statistica](https://github.com/ClownsAreCreepy/UBB-Info-Romana/tree/main/An%202%20Sem%201/Probabilitati%20si%20Statistica)**  
+
+4. **[🌀 Programare Logica si Functionala](https://github.com/ClownsAreCreepy/UBB-Info-Romana/tree/main/An%202%20Sem%201/Programare%20Logica%20si%20Functionala)**  
+   *(LISP, Prolog)*
+
+5. **[🧰 Retele de Calculatoare](https://github.com/ClownsAreCreepy/UBB-Info-Romana/tree/main/An%202%20Sem%201/Retele%20de%20Calculatoare)**
