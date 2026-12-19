@@ -26,3 +26,6 @@ __pycache__/
 
 # specific files:
 ISS_PayUp/
+lab-1-ClownsAreCreepy/
+models/gpt2-english-poet
+models/gpt2-romanian-poet
