@@ -1,0 +1,95 @@
+﻿Raport de Laborator: Migrarea la ORM si Connection Pooling
+
+1. Comparatie Cod: inainte (ADO.NET) vs Dupa (ORM)
+Procesul de migrare de la ADO.NET la Entity Framework Core a evidentiat diferente majore in modul de interactiune cu baza de date.
+
+ - Exemplu inainte (ADO.NET Pur): Pentru a adauga un film, era necesara instantierea manuala a conexiunilor si maparea parametrilor:
+===
+using (SqlConnection connection = new SqlConnection(connectionString))
+{
+    string query = "INSERT INTO Movies (title, release_year, id_director) VALUES (@title, @releaseYear, @directorId)";
+    using (SqlCommand command = new SqlCommand(query, connection))
+    {
+        command.Parameters.Add("@title", SqlDbType.NVarChar).Value = title;
+        command.Parameters.Add("@releaseYear", SqlDbType.Int).Value = release_year;
+        command.Parameters.Add("@title", SqlDbType.BigInt).Value = title;
+        connection.Open();
+        command.ExecuteNonQuery();
+    }
+}
+===
+
+ - Exemplu Dupa (Entity Framework Core): Cu ORM, interogarile SQL au fost inlocuite complet cu manipularea obiectelor in C#:
+===
+var newMovie = new Movie
+{
+    title = title,
+    release_year = releaseYear,
+    id_director = selectedDirector.id
+};
+_db.Movies.Add(newMovie);
+_db.SaveChanges();
+===
+
+
+2. Analiza Reducerii Liniilor de Cod (Boilerplate)
+Migrarea a redus semnificativ codul "boilerplate". In varianta ADO.NET, dezvoltatorul trebuia sa gestioneze manual deschiderea si inchiderea conexiunilor (SqlConnection), 
+instantierea comenzilor (SqlCommand), adaugarea parametrilor pentru prevenirea SQL Injection si citirea manuala a randurilor (SqlDataReader).
+
+Prin trecerea la EF Core, framework-ul preia aceste responsabilitati. 
+O functie de cautare care necesita aproximativ 15 linii de cod si concatenari de string-uri in ADO.NET a fost redusa la o singura interogare LINQ:
+===
+    _db.Movies.Where(m => m.title.Contains(query)).ToList();
+===
+Aceasta abordare nu doar ca reduce numarul de linii de cod, dar introduce si "Type Safety", eliminand erorile de tipografie la nivel de coloane SQL inainte de compilare.
+
+
+3. Rezultatele Masurarilor de Performanta si Interpretarea Lor
+A. Overhead-ul Crearii Conexiunilor (Connection Pooling):
+Testul a constat in realizarea a 100 de iteratii de deschidere si inchidere a conexiunii la baza de date.
+
+    Fara Pooling: Timpul total a fost semnificativ mai mare, deoarece fiecare iteratie a necesitat negocierea protocolului TCP/IP si autentificarea completa la SQL Server.
+
+    Cu Pooling: Timpul a scazut drastic (de obicei sub 30-50 ms total).
+    
+Interpretare: Connection Pooling mentine conexiunile "calde" in fundal. Cand aplicatia solicita o conexiune, o primeste instant din pool, demonstrand o eficienta operationala masiva.
+
+B. Scurgeri de Conexiuni:
+La configurarea unui Max Pool Size=10, incercarea de a deschide 15 conexiuni simultane fara a apela metoda .Close() (sau fara blocul using) a dus la epuizarea pool-ului 
+si prabusirea aplicatiei la a 11-a iteratie (Eroare de Timeout). Problema a fost remediata prin implementarea corecta a blocurilor using, care returneaza automat resursele in pool.
+
+C. Comparatie Performanta: SQL Nativ vs. ORM
+Masurarea a 100 de interogari de tip SELECT a demonstrat ca SQL-ul Nativ (ADO.NET) este marginal mai rapid decat EF Core.
+
+Interpretare: ORM-ul introduce un usor overhead deoarece trebuie sa traduca expresiile LINQ in SQL si sa mapeze datele returnate in instante de obiecte C#. 
+Totusi, diferenta de performanta (cateva milisecunde) este neglijabila in comparatie cu avantajele majore legate de mentenabilitatea si curatenia codului oferite de ORM.
+
+
+4. Avantaje si Dezavantaje ale ORM Observate:
+
+Avantaje:
+
+    -Cod curat si orientat pe obiecte: Baza de date este manipulata exclusiv prin entitati si colectii.
+
+    -Gestionarea relatiilor: Functionalitati precum Lazy Loading si Eager Loading (via .Include()) simplifica masiv interogarile complexe cu JOIN-uri.
+
+    -Tranzactii integrate: Utilizarea _db.Database.BeginTransaction() asigura integritatea datelor cu efort minim.
+
+Dezavantaje:
+
+    -Performanta: Un mic overhead la maparea obiectelor, comparativ cu SQL pur.
+
+    -Control limitat: Fara logging activat, este dificil de stiut ce interogari SQL genereaza ORM-ul in spate (poate duce la problema N+1 daca nu se foloseste eager loading corect).
+    
+   
+5. Provocari intampinate in Timpul Migrarii
+
+    Configurarea Connection String-ului: S-a constatat ca parametrii pentru pooling difera in functie de provider (ex. Max Pool Size pentru SQL Server vs. Maximum Pool Size pentru PostgreSQL).
+
+    Tool-uri CLI si Path-uri de Sistem: Generarea fisierelor de migrare folosind dotnet ef a prezentat provocari din cauza variabilelor de mediu (Environment Variables) din Windows, 
+ceea ce a dus la adoptarea unei solutii pragmatice programatice la nivel de cod pentru generarea schemei.
+    
+    Generarea automata a coloanelor pentru proprietatile de navigare: La legarea (data binding) entitatilor direct la interfata grafica (DataGridView), 
+controalele au generat automat coloane nedorite pentru proprietatile de navigare (ex. lista de movies din clasa Director). 
+Acest comportament inestetic a fost rezolvat la nivelul stratului de prezentare (UI) prin ascunderea programatica a coloanelor respective (dgvDirectors.Columns["movies"].Visible = false;) 
+imediat dupa setarea sursei de date, pastrand astfel modelul de date curat.

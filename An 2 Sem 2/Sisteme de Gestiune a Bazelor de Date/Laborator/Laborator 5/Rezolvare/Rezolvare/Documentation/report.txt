@@ -1,0 +1,136 @@
+﻿Nici la asta nu am mai avut chef
+LAB REPORT:
+DATABASE SCHEMA MIGRATION AND ADVANCED DATA MANAGEMENT PATTERNS
+
+1. Migration Strategy and Rationale:
+1.1 Object-Relational Mapping (ORM) vs. Manual Scripting
+For this project, an automated migration strategy driven by Entity Framework Core Migrations was selected over manual DDL SQL scripting. 
+Manual scripting presents significant vulnerabilities in team-based continuous integration pipelines, including schema drift, unvouched database states, and manual execution errors across deployment environments.  
+
+EF Core Migrations treats the database schema as an evolutionary property of the compiled C# source code. 
+By maintaining an in-database metadata sync table ([__EFMigrationsHistory]), the execution framework guarantees deterministic updates. 
+Every change is structured via paired Up() and Down() discrete structural paths, ensuring that database states are completely reproducible, predictable, and fully audit-tracked.  
+
+1.2 Database Architecture EvolutionThe original core database consisted of a simple relational coupling between Directors and Movies. 
+The evolution plan systematically restructured this architecture through five distinct operational migrations:
+Baselining (InitialCreate): 
+    Captured the preexisting tables without disrupting active production infrastructure.
+Column Expansion (AddLanguageToMovies):
+    Introduced a default-constrained string attribute (language). 
+Relational Expansion (AddComposersTable): 
+    Normalized the schema further by introducing a dedicated 1:N structural domain (Composers) linked securely via foreign keys with cascade-preventative nullification constraints (OnDelete(DeleteBehavior.SetNull)).
+Data Seeding (SeedComposersAndMoviesData): 
+    Isolated structural schema mutations from raw data hydration scripts, adhering strictly to enterprise deployment decoupling practices.  
+Structural Tuning (IncreaseMovieTitleLength): 
+    Safe elongation of column constraints to handle edge-case data expansion.  
+    
+
+2. Structural Evolution and Execution Documentation:
+The migration timeline was executed sequentially via the .NET Core CLI tools. 
+Below is the step-by-step documentation of the operational structural changes applied directly to the database instance:
+
+2.1 The Baselining Phase:
+To bring the pre-existing production tables under code-first version tracking safely, a baselining execution pattern was utilized. 
+The initial structural migration files were generated using: dotnet ef migrations add InitialCreate
+
+To circumvent collision errors resulting from redundant CREATE TABLE calls on existing structures, the code contents within the Up() method execution block were temporarily bypassed during the initial deployment run: dotnet ef database update
+This registered the application state within the database metadata engine while preserving live target records. The execution blocks were subsequently restored to provide a clean blueprint for fresh environment deployments.
+
+2.2 Reversibility Controls (Rollback Mechanisms):
+Database schema reliability requires that every migration layer be fully reversible. 
+This capability was validated by dynamically shifting database targets across the migration history tree. 
+For example, rolling back the system state completely to the baseline configuration was accomplished using: dotnet ef database update InitialCreate
+This call safely executed the underlying Down() method blocks, systematically dropping added relational columns, foreign key structural definitions, and tables without destabilizing adjacent systemic architectures.
+
+
+3. Performance Indexing Analytics:
+To meet performance requirements, database indexes were strategically introduced to address latency patterns identified during text-based title lookups and relational foreign key joins.
+
+3.1 Targeted Index Implementations:
+Two structural performance indexes were declared via Fluent API mapping conventions within the core context:  
+    - idx_movies_id_director: Positioned over the foreign key relational junction to optimize structural execution paths during internal table JOIN operations.
+    - idx_movies_title: Configured to optimize application lookups executing string search operations (.Where(m => m.title.Contains(...))).
+
+3.2 Benchmark Evaluation Data:
+Query execution speeds were evaluated under heavy search processing conditions across 10 different simulated transactions to capture visible metrics:  
+Metric Evaluation Target    Measured Execution Latency (Before Index)   Measured Execution Latency (After Index)
+Title Search Lookup         3 ms                                        0 ms
+
+3.3 Technical Data Analysis:
+Before the index was introduced, the database engine had to perform a highly inefficient Table Scan, checking every single row sequentially in memory.
+By introducing the non-clustered index structure, the database engine constructed an optimized B-Tree index map.
+This transitioned the underlying physical query execution paths from high-latency linear scans into instantaneous, direct Index Seeks, dropping processing latency to 0 ms.
+
+
+4. Optimistic Locking and Concurrency Management:
+To guarantee data integrity across concurrent updates without locking entire tables, an Optimistic Locking Pattern was implemented.
+
+4.1 Concurrency Tracking ImplementationA database concurrency tracking property was added to the entity definitions using the native [Timestamp] data tracking attribute:
+    [Timestamp] 
+    public byte[] RowVersion { get; set; }
+This maps directly to a physical ROWVERSION / TIMESTAMP sequence marker inside SQL Server. SQL Server automatically rotates this binary tracking value whenever a targeted row experiences a modification update.
+
+4.2 Conflict Simulation Workflow:
+The robust exception tracking mechanics were demonstrated using two isolated database context scopes to replicate independent simultaneous users:  
+1. User A and User B loaded identical movie records concurrently (both referencing an initial state of RowVersion = v1).  
+2. User A updated the string property value of the title and committed changes first (_db.SaveChanges()). The database engine validated the record match, committed the text update, and auto-bumped the database column status to RowVersion = v2.
+3. User B attempted to change the integer property value of the release year. Upon executing the save pipeline, EF Core transmitted the modification query alongside User B's outdated token (v1). 
+4. The database engine recognized that the stored value (v2) did not match the incoming token (v1), aborted the transaction, and threw a DbUpdateConcurrencyException to prevent data overwrites.
+
+
+5. Soft Delete vs. Hard Delete Analysis and Architectural Trade-offs:
+The system implements a Soft Delete Architecture using a global relational query filtration layer as a non-destructive alternative to destructive hard deletions.
+
+5.1 Architecture Mapping Mechanics:
+The Movie structure was augmented with specific state tracking attributes to capture deletion contexts:  
+    isDeleted (bool): Flag capturing structural visibility state.  
+    DeletedAt (DateTime?): Timestamp logging the exact moment of deletion.  
+    DeletedBy (string?): Account identifier logging the responsible entity.  
+To enforce global compliance effortlessly, an automated relational filter constraint was attached within the central context initialization pipeline: 
+    modelBuilder.Entity<Movie>().HasQueryFilter(m => !m.IsDeleted);
+This global query filter modifies all standard outgoing runtime queries automatically, ensuring that rows flagged as deleted are omitted from normal application views without requiring manual query filtering in the UI code.  
+
+5.2 Comparative Architectural Analysis:
+Functional Evaluation Criteria      | Soft Delete Pattern                                  |Hard Delete Pattern 
+Physical Operation                  | SQL UPDATE statement altering state parameters.      |SQL DELETE statement permanently purging raw disk blocks.
+Data Safety & Recovery              | Fully reversible; data remains intact.               |Irreversible; requires restoring from external storage backups.
+Audit Capabilities                  | Complete accountability via embedded tracking logs.  |Complete metadata loss; breaks relational audit paths.
+Storage Overhead                    | Incremental data growth over time.                   |Storage blocks are immediately reclaimed by the OS.
+Relational Integrity                | Preserves related data links without orphan risks.   |Risks breaking relational integrity if cascade configurations fail.
+
+
+6. Advanced Technical Patterns (Bonus Implementations):
+6.1 Custom Cross-Column Data Transformation Migration (+5 Points)
+To demonstrate advanced schema data migration patterns, a custom data transformation migration was built into the AddNormalizedTitleAndMigrateData pipeline.  
+
+A new property column (NormalizedTitle) was added to the Movie model. The migration file was customized by injecting a raw relational SQL transformation script directly between the DDL statements:
+    migrationBuilder.Sql("UPDATE Movies SET NormalizedTitle = UPPER(title);");
+This pattern demonstrates the ability to execute secure, low-latency, cross-column data transformations directly on live database rows during schema updates.
+
+6.2 Centralized Automated Audit Logging Pipeline (+5 Points)
+To establish automated audit tracking across all data domains, an explicit tracking boundary was established via a dedicated interface contract: public interface IAuditable.
+Both Movie and Director classes were updated to implement this contract.
+
+Rather than manually appending tracking assignments across every button click event in the user interface, accountability logging was fully automated by overriding the central SaveChanges() pipeline within the core context:
+
+
+7. Challenges and Lessons Learned:
+1. Context State Synchronization (Stale Caching): Long-lived object tracking contexts often cache internal states, causing UI grids to display stale data after out-of-band updates. 
+Re-instantiating short-lived contexts during data reloads resolves these tracking discrepancies.
+ 
+2. Data Type Rendering Collisions: Binding raw binary concurrency structures (byte[]) directly to visual interface grids triggers rendering exceptions. 
+Applying metadata configurations like [Browsable(false)] keeps the grid clean by instructing the UI rendering engine to ignore internal tracking properties.
+ 
+3. Nullability Constraints in Evolution Chains: Restructuring active tables to enforce metadata rules can result in column constraint issues. 
+Schema evolution plans must explicitly accommodate legacy data by defining new audit paths as nullable properties before applying strict logic rules.
+
+
+8. Conclusion and Best Practices Guide:
+- De-couple Structural mutations from Data mutations: 
+Always isolate DDL table alterations from DML data seeding scripts by using separate migrations to keep deployment histories clean. 
+
+- Enforce Optimistic Concurrency Controls: 
+Protect critical data records with automated concurrency tokens to prevent data overwrites in multi-user environments.  
+
+- Abstract Audit Tracking Logic: 
+Centralize accountability logging within the data access layer rather than duplicating tracking code across user interface controls.  

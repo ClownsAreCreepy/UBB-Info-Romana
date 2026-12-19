@@ -1,0 +1,226 @@
+﻿1. Explicatia Problemelor de Concurenta si Nivelurilor de Izolare:
+Acest proiect demonstreaza practic proprietatile ACID ale bazelor de date si modul in care nivelurile de izolare previn anomaliile de concurenta. 
+Mai jos sunt analizate cele 4 probleme implementate, alaturi de solutiile lor.
+
+
+A) Dirty Read (Citirea datelor necomise)
+Explicatie: 
+Aceasta problema apare atunci cand Tranzactia B citeste date care au fost modificate de Tranzactia A, dar Tranzactia A nu a facut inca COMMIT. 
+Daca Tranzactia A face ROLLBACK, Tranzactia B a operat cu date invalide (care nu au existat niciodata cu adevarat).
+
+Solutie: 
+Nivelul de izolare Read Committed. Acesta previne citirile murdare fortand Tranzactia B sa astepte pana cand Tranzactia A finalizeaza operatiunea prin COMMIT sau ROLLBACK.
+
+Scenariu din lumea reala: 
+Un magazin online unde un client pune un produs in cos (stocul scade temporar, dar tranzactia nu e finalizata). 
+Daca un alt client verifica stocul cu Read Uncommitted, ar putea vedea produsul ca fiind indisponibil. Daca primul client abandoneaza cosul (ROLLBACK), al doilea client a primit o informatie falsa.
+
+Log-uri demonstratie:
+--- STARTING DIRTY READ TEST (User B Isolation: ReadUncommitted) ---
+User A: BEGIN TRANSACTION
+User A: Salary updated to 10000 (uncommited). Waiting 3 seconds...
+User B: Begin TRANSACTION (ReadUncommitted)
+User B: Read salary: 10000.00
+User A: Made a mistake! ROLLBACK executed
+--- TEST FINISHED ---
+
+Waiting 2 seconds before running the fix...
+
+--- STARTING DIRTY READ TEST (User B Isolation: ReadCommitted) ---
+User A: BEGIN TRANSACTION
+User A: Salary updated to 10000 (uncommited). Waiting 3 seconds...
+User B: Begin TRANSACTION (ReadCommitted)
+User A: Made a mistake! ROLLBACK executed
+User B: Read salary: 9000.00
+--- TEST FINISHED ---
+
+
+B) Non-Repeatable Read
+Explicatie: 
+Apare atunci cand Tranzactia A citeste o inregistrare, Tranzactia B actualizeaza acea inregistrare si face COMMIT, 
+iar apoi Tranzactia A citeste din nou aceeasi inregistrare, obtinand o valoare diferita in cadrul aceleiasi tranzactii.
+
+Solutie: 
+Nivelul de izolare Repeatable Read. Acesta plaseaza un lacat partajat (Shared Lock) pe randul citit, blocand orice operatiune de UPDATE din partea altor tranzactii pana la finalizarea Tranzactiei A.
+
+Scenariu din lumea reala: 
+Generarea unui raport financiar. Daca un contabil genereaza un raport care calculeaza balanta unui cont la inceputul si la sfarsitul unui document, 
+iar intre aceste doua momente un alt utilizator retrage bani, raportul va contine date inconsistente.
+
+Log-uri demonstratie:
+--- STARTING NON-REPEATABLE READ TEST (User A isolation: ReadCommitted) ---
+User A: BEGIN TRANSACTION (ReadCommitted)
+User A: First read, salary is 9000.00
+User A: Waiting 3 seconds before reading again...
+User B: BEGIN TRANSACTION
+User B: Updated salary and committed
+User A: Second read, salary is 10000.00
+--- TEST FINISHED ---
+
+Waiting 2 seconds before running the fix...
+
+--- STARTING NON-REPEATABLE READ TEST (User A isolation: RepeatableRead) ---
+User A: BEGIN TRANSACTION (RepeatableRead)
+User A: First read, salary is 10000.00
+User A: Waiting 3 seconds before reading again...
+User B: BEGIN TRANSACTION
+User A: Second read, salary is 10000.00
+User B: Updated salary and committed
+--- TEST FINISHED ---
+
+
+C) Phantom Read:
+Explicatie: 
+Similara cu citirea nerepetabila, dar implica randuri noi. Tranzactia A citeste un set de randuri care indeplinesc o conditie.
+Tranzactia B insereaza un rand nou care indeplineste conditia. Cand Tranzactia A repeta interogarea, apare un rand "fantoma".
+
+Solutie:
+Nivelul de izolare Serializable. Acesta blocheaza intreaga plaja de date (Range Lock), prevenind orice operatiune de INSERT, UPDATE sau DELETE care ar afecta setul de rezultate al Tranzactiei A.
+
+Scenariu din lumea reala: 
+Calcularea bugetului de bonusuri pentru un departament. Daca HR-ul angajeaza o persoana noua in acel departament exact in timp ce sistemul de salarizare calculeaza totalul, 
+noul angajat ar putea fi omis din buget daca nu se foloseste un nivel de izolare strict.
+
+Log-uri demonstratie:
+--- STARTING PHANTOM READ TEST (User A isolation: RepeatableRead) ---
+User A: BEGIN TRANSACTION (RepeatableRead)
+User A: First count, we got 1 employees
+Waiting 3 seconds before counting again...
+User B: BEGIN TRANSACTION
+User B: Inserted new employee and committed
+User A: Second count, we got 2 employees
+--- TEST FINISHED ---
+
+Waiting 2 seconds before running the fix...
+
+--- STARTING PHANTOM READ TEST (User A isolation: Serializable) ---
+User A: BEGIN TRANSACTION (Serializable)
+User A: First count, we got 2 employees
+Waiting 3 seconds before counting again...
+User B: BEGIN TRANSACTION
+User A: Second count, we got 2 employees
+User B: Inserted new employee and committed
+--- TEST FINISHED ---
+
+
+D) Lost Update si Deadlock-uri
+Explicatie: 
+Doua tranzactii citesc aceeasi valoare, efectueaza calcule locale si apoi actualizeaza valoarea. Tranzactia care face COMMIT ultima va suprascrie si va sterge complet modificarea facuta de prima tranzactie.
+
+Solutia si Deadlock-ul: 
+Trecerea la Repeatable Read sau utilizarea lacatelor explicite rezolva problema, dar poate genera un Deadlock (blocaj reciproc). 
+În demonstratia noastra, SQL Server a detectat ca ambele tranzactii detineau lacate partajate si aveau nevoie de lacate exclusive pentru a scrie, situatie imposibila. 
+Sistemul a rezolvat problema alegand o tranzactie "victima" si anuland-o, protejand astfel integritatea datelor. Pentru a preveni deadlock-urile la randul lor, 
+tranzactiile trebuie sa acceseze resursele in exact aceeasi ordine.
+
+Scenariu din lumea reala:
+Doua persoane incearca sa rezerve exact acelasi loc pe un zbor in acelasi timp. 
+Fara mecanisme de locking, amandoi ar vedea scaunul liber, iar sistemul i-ar permite ultimului care apasa "Cumpara" sa ii anuleze biletul primului.
+
+Log-uri demonstratie:
+Lost Update:
+--- STARTING LOST UPDATE TEST (Isolation: ReadCommitted) ---
+User A: BEGIN TRANSACTION
+User A reads a salary of 6000.00
+User A calculates a new salary for 3 seconds...
+User B: BEGIN TRANSACTION
+User B reads a salary of 6000.00
+User B: Updates salary to 6500.00 and commits
+User A: Updates salary to 7000.00 and commits
+--- TEST FINISHED ---
+Waiting 2 seconds before running the fix...
+--- STARTING LOST UPDATE TEST (Isolation: RepeatableRead) ---
+User A: BEGIN TRANSACTION
+User A reads a salary of 7000.00
+User A calculates a new salary for 3 seconds...
+User B: BEGIN TRANSACTION
+User B reads a salary of 7000.00
+User A error: Transaction (Process ID 70) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.
+User A: Updates salary to 8000.00 and commits
+--- TEST FINISHED ---
+
+Deadlock:
+--- STARTING DEADLOCK TEST: THE PROBLEM ---
+User A: BEGIN TRANSACTION
+User B: BEGIN TRANSACTION
+User A: Updating ID 2 salary
+User B: Updating ID 3 salary
+User A: Locked ID 1. Waiting 2 seconds...
+User B: Locked ID 3. Waiting 2 seconds...
+User A: Now trying to update ID 3...
+User B: Now trying to update ID 2...
+User A error: Transaction (Process ID 70) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.
+User B: Successfully updated both and committed
+--- TEST FINISHED ---
+Waiting 2 seconds before running the fix...
+
+--- STARTING DEADLOCK TEST: THE FIX (Ordered Locks) ---
+User B: BEGIN TRANSACTION
+User A: BEGIN TRANSACTION
+User B: BEGIN TRANSACTION
+User A: Updating ID 2 salary
+User B: Updating ID 2 salary
+User A: Locked ID 1. Waiting 2 seconds...
+User A: Now trying to update ID 3...
+User A: Successfully updated both and committed
+User B: Locked ID 1. Waiting 2 seconds...
+User B: Now trying to update ID 3...
+User B: Successfully updated both and committed
+--- TEST FINISHED ---
+
+
+
+2. Analiza Performantei Inserarilor in Log (Batch Processing)Ș
+Pentru a testa optimizarea operatiilor de scriere, am inserat 5000 de inregistrari folosind trei abordari diferite, fiecare testata de 3 ori pentru a obtine o medie precisa:
+
+--- STARTING BATCH PERFORMANCE TEST ---
+Running Approach 1... (Auto-Commit)
+  -> Run 1: 6301 ms
+  -> Run 2: 7427 ms
+  -> Run 3: 6874 ms
+==> APPROACH 1 AVERAGE: 6867 ms
+
+Running Approach 2... (Batch Processing)
+  -> Run 1: 4127 ms
+  -> Run 2: 4100 ms
+  -> Run 3: 4007 ms
+==> APPROACH 2 AVERAGE: 4078 ms
+
+Running Approach 3... (Single Transaction)
+  -> Run 1: 3449 ms
+  -> Run 2: 4010 ms
+  -> Run 3: 3593 ms
+==> APPROACH 3 AVERAGE: 3684 ms
+
+--- TEST COMPLETE! ---
+
+Analiza abordarilor:
+1. Auto-commit (O tranzactie per inserare): 
+A fost de departe cea mai lenta metoda. SQL Server a trebuit sa aloce resurse pentru a deschide, executa si inchide o tranzactie noua de 5000 de ori. 
+Overhead-ul generat de retea si de scrierea continua in log-ul tranzactional (LDF) este enorm.
+
+Commit-uri in loturi de 100: O imbunatatire masiva a performantei. Aceasta metoda reprezinta un echilibru excelent: reduce overhead-ul prin deschiderea a doar 50 de tranzactii, 
+mentinand in acelasi timp consumul de memorie RAM redus si nelocand intregul tabel pentru perioade lungi de timp.
+
+Tranzactie unica: Cea mai rapida metoda de procesare pura, deoarece s-a deschis si s-a inchis o singura tranzactie. 
+Totusi, dincolo de viteza aparenta, aceasta abordare are un cost: tine un lacat (lock) pe tabel pentru mult timp, blocand alti utilizatori, 
+si necesita un log tranzactional foarte mare pentru a stoca toate cele 5000 de operatiuni in memorie inainte de COMMIT.
+
+
+
+3. Concluzii: Compromisuri intre Performanta si Consistenta Datelor:
+Proiectarea unei baze de date robuste implica o negociere constanta intre performanta si consistenta datelor.
+
+a) Performanta ridicata / Consistenta scazuta (Read Uncommitted): 
+Ideal pentru sisteme de analiza (Big Data) sau log-uri, unde o valoare ocazional incorecta nu afecteaza rezultatul general, dar viteza de citire fara blocaje este critica.
+
+b) Performanta echilibrata (Read Committed): 
+Acesta este nivelul implicit in majoritatea sistemelor de baze de date moderne (inclusiv SQL Server). Ofera protectie impotriva celor mai grave erori (Dirty Reads) fara a bloca excesiv randurile.
+
+c) Consistenta absoluta / Performanta scazuta (Serializable): 
+Elimina absolut toate anomaliile de concurenta (Dirty, Non-Repeatable, Phantom), dar o face prin plasarea de lacate stricte pe plaje intregi de date. 
+Acest lucru forteaza tranzactiile sa ruleze aproape secvential, prabusind performanta in sistemele cu multi utilizatori simultani. 
+Este necesar doar in operatiuni extrem de critice, cum ar fi audituri financiare sau actualizari de securitate.
+
+În concluzie, nivelul de izolare trebuie ales granular, in functie de necesitatile stricte ale fiecarei tranzactii in parte, nu setat orbeste la nivel global. 
+Mai mult, operatiunile de tip batch trebuie atent divizate (cum am demonstrat in cazul loturilor de 100) pentru a nu bloca baza de date prin tranzactii unice masive.

@@ -1,0 +1,54 @@
+﻿1. Decizii de design:
+    - Separarea conceptelor (Separation of Concerns): 
+        Pentru a asigura un cod curat si modular, am separat complet logica de interfata (UI) de logica de acces
+        la baza de date. Formularul principal (Form1.cs) nu contine instructiuni SQL, ci apeleaza metodele din clasa
+        dedicata DatabaseManager.cs
+    
+    - Managementul Resurselor: 
+        Pentru a preveni "scurgerile" de memorie (memory leaks) si a gestiona corect conexiunile, am utilizat 
+        instructiunea using pentru obiectele SqlConnection, SqlCommand si SqlDataAdapter. 
+        Astfel, conexiunile sunt deschise doar cand este necesar si inchise automat
+    
+    - Securitate: 
+        Toate operatiile CRUD utilizeaza interogari parametrizate (ex: @directorId, Add, AddWithValue) pentru a preveni 
+        vulnerabilitatile de tip SQL Injection
+    
+    - Interfata Master-Detail si Bonusuri:
+        Interfata foloseste doua controale DataGridView pentru a reflecta relatia Parinte-Copil. Am implementat 
+        selectia automata, functionalitate de filtrare/cautare a filmelor dupa titlu, si un buton dedicat de 
+        Refresh pentru a reincarca datele din baza de date. De asemenea, am adaugat
+        validari stricte (anul lansarii > 1888)
+        
+
+2. Provocari intampinate si solutii:
+    - Tranzitia de la Java/JDBC la C#/ADO.NET: 
+        Initial, am intampinat dificultati in a intelege cum functioneaza preluarea datelor in C#. În Java foloseam
+        ResultSet cu iterare manuala, dar am descoperit ca in C# SqlDataAdapter.Fill() automatizeaza
+        maparea datelor intr-un DataTable deconectat
+
+    - Familiarizarea cu IDE-ul Rider: 
+        Gasirea controalelor vizuale (precum DataGridView) a fost o provocare, deoarece cautam in panoul de Properties
+        in loc de Toolbox. Solutia a fost activarea si utilizarea ferestrei de Toolbox specifice Windows Forms
+
+    - Problema "Datelor invizibile" (Ghost Data): 
+        Dupa implementarea operatiei de Insert, datele apareau in aplicatia C#, dar nu si in SSMS. 
+        Am realizat ca problema era rularea interogarilor SSMS pe baza de date implicita (master), 
+        problema rezolvata prin setarea explicita a contextului cu USE Filme
+
+    - Interfata Responsiva: 
+        Pentru a afisa complet titlurile lungi de filme, am intampinat limitarile controlului TextBox. 
+        Am rezolvat problema interceptand evenimentul TextChanged pentru a masura dimensiunea textului 
+        (TextRenderer.MeasureText) si a redimensiona dinamic latimea casetei de text intre anumite limite prestabilite
+    
+
+3. Ce am invatat:
+    - Am invatat sa construiesc o aplicatie desktop complet functionala folosind Windows Forms
+
+    - Am dobandit o intelegere clara a conectivitatii la nivel scazut cu baze de date folosind 
+      ADO.NET (clasele SqlConnection, SqlCommand, SqlDataAdapter)
+
+    - Am constientizat importanta validarii datelor la nivelul interfetei inainte de a le trimite 
+      catre baza de date pentru a evita exceptiile SQL
+
+    - Am exersat bunele practici de arhitectura software, in special crearea unui Data Access Layer 
+      (clasa DatabaseManager)
