@@ -1,0 +1,135 @@
+:root {
+  --sidebar-bg: #1c1c2b; /* blueish dark */
+  --text-color: #f5c518; /* yellow */
+  --accent: #ff4757; /* neon red */
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #121212;
+  color: var(--text-color);
+  
+  /* Flexbox on the body so the sidebar and content sit side-by-side */
+  display: flex; 
+  min-height: 100vh;
+}
+
+/* Animation */
+.main-menu {
+  background-color: var(--sidebar-bg);
+  width: 250px;
+  padding-top: 30px;
+  border-right: 2px solid var(--accent);
+  animation: slideIn 0.8s ease-out;
+}
+
+/* Animation steps */
+@keyframes slideIn {
+  0% { transform: translateX(-100%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+.main-menu ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  
+  /* Forces the menu items to stack vertically */
+  display: flex;
+  flex-direction: column; 
+  gap: 10px;
+}
+
+.main-menu ul li a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 16px;
+  padding: 15px 20px;
+  
+  /* Keeps the icon and text aligned */
+  display: flex;
+  align-items: center; 
+  transition: all 0.3s ease;
+}
+
+.main-menu ul li a:hover {
+  background-color: #2a2a40;
+  border-left: 6px solid var(--accent);
+  padding-left: 14px; /* Keeps text from jumping when border appears */
+}
+
+main, form, div {
+  padding: 40px;
+  flex-grow: 1; /* Tells the rest of the page to take up the remaining space */
+}
+
+/* Sprites */
+
+.sprite-list {
+  list-style-type: none;
+  padding: 0;
+}
+
+.sprite-list li {
+  margin-bottom: 25px; /* Adds space between the platforms */
+}
+
+/* Style the text so it sits next to the icons */
+.sprite-list li a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text-color);
+  font-size: 22px;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.sprite-list li a:hover {
+  color: var(--accent);
+}
+
+/*Creates the 50x50 box for the icons */
+.sprite-list li a::before {
+  content: "";
+  display: inline-block;
+  width: 50px;   
+  height: 50px;
+  margin-right: 15px;
+  
+  background-image: url('../Images/sprite.png'); 
+  
+  /* 6 icons per row * 50px window = 300px */
+  background-size: 300px auto; 
+  background-repeat: no-repeat;
+}
+
+.instagram a::before {
+  background-position: 0px 0px; 
+}
+
+.facebook a::before {
+  background-position: -50px 0px; 
+}
+
+.twitter a::before {
+  background-position: -100px 0px; 
+}
+
+.sprite-list li a::after {
+  content: " ➔";
+  opacity: 0; 
+  margin-left: 10px;
+  color: var(--accent); 
+  
+  /* Start it slightly shifted to the left so it has room to slide */
+  transform: translateX(-15px); 
+  
+  transition: all 0.3s ease; 
+}
+
+.sprite-list li a:hover::after {
+  opacity: 1; 
+  transform: translateX(0);
+}

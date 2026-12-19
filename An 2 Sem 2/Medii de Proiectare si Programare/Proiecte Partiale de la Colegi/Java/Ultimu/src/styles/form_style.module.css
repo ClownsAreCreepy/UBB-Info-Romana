@@ -1,0 +1,11 @@
+input {
+    border-radius: 5px;
+    border-style: solid;
+    border-color: #231A40;
+}
+
+.error_message {
+    color: #AAB079;
+    font-size: large;
+    font-weight: bold;
+}

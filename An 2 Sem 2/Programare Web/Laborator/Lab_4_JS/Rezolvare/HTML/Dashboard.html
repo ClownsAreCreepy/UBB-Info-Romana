@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <title>IMDb 2 - Dashboard</title>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/x-icon" href="../Images/favicon.ico">
+  <link rel="stylesheet" href="../CSS/style-responsive.css">
+</head>
+<body>
+
+  <nav class="main-menu">
+    <ul>
+      <li><a href="LogIn.html">Autentificare</a></li>
+      <li><a href="Main.html">Acasa</a></li>
+      <li><a href="sprites.html">Alte Platforme</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Statistici</h1>
+    
+    <section class="widget-container">
+      <div class="widget-card">
+        <h3>Utilizatori Activi</h3>
+        <p class="widget-number">1,204</p>
+      </div>
+      <div class="widget-card">
+        <h3>Filme Adăugate</h3>
+        <p class="widget-number">342</p>
+      </div>
+      <div class="widget-card">
+        <h3>Recenzii Noi</h3>
+        <p class="widget-number">89</p>
+      </div>
+    </section>
+
+    <br><br>
+    
+    <h2>Alte filme faine</h2>
+    
+    <div class="carousel-container">
+      <div id="carouselSlide" class="carousel-slide">
+        <a id="carouselLink" href="#" target="_blank" class="carousel-content">
+          <h3 id="carouselText">Movie Title</h3>
+        </a>
+      </div>
+      
+      <button id="prevBtn" class="carousel-btn prev-btn">&#10094;</button>
+      <button id="nextBtn" class="carousel-btn next-btn">&#10095;</button>
+    </div>
+
+    <section class="trivia-section">
+    <h2> Movie Master Quizz</h2>
+    <p>Think you know your movies? Prove it!</p>
+
+    <div id="trivia-card" class="trivia-card">
+        <div class="trivia-header">
+            <div class="stat-item">
+                <span>Score:</span>
+                <span id="current-score" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+                <span>High Score:</span>
+                <span id="high-score" class="stat-value">0</span>
+            </div>
+        </div>
+
+        <div class="question-container">
+            <p id="trivia-question" class="question-text">
+                Click "Start Game" to test your movie knowledge!
+            </p>
+        </div>
+
+        <div id="options-container" class="options-grid">
+            </div>
+
+        <div id="trivia-feedback" class="trivia-feedback hidden">
+            </div>
+
+        <div class="trivia-controls">
+            <button id="start-trivia-btn" class="main-trivia-btn">Start Game</button>
+            <button id="next-question-btn" class="main-trivia-btn hidden">Next Question</button>
+        </div>
+    </div>
+  </section>
+    
+  </main>
+
+  <script src="../JavaScript/dashboard-logic.js"></script>
+</body>
+</html>

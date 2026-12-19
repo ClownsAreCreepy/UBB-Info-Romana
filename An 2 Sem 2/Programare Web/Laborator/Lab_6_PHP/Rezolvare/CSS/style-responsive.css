@@ -1,0 +1,490 @@
+:root {
+  --bg-color: #121212;
+  --text-main: #ffffff;
+  --card-bg: #1e1e1e;
+  --nav-bg: #000000;
+  --accent-color: #f5c518;
+  --spacing: 20px;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+}
+
+main, div {
+  padding: var(--spacing);
+  max-width: 1200px;
+  margin: 0 auto; 
+}
+
+.main-menu {
+  background-color: var(--nav-bg);
+  padding: 15px;
+  border-bottom: 3px solid var(--accent-color);
+}
+
+.main-menu ul {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-menu ul li a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px;
+  padding: 10px;
+  transition: color 0.3s;
+}
+
+.main-menu ul li a:hover {
+  color: var(--accent-color);
+}
+
+
+.widget-container {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing);
+  justify-content: space-between;
+}
+
+.widget-card {
+  background-color: var(--card-bg);
+  padding: 20px;
+  border-radius: 8px;
+  flex: 1;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  border-top: 4px solid var(--accent-color);
+}
+
+.widget-number {
+  font-size: 2.5em;
+  color: var(--accent-color);
+  margin: 10px 0 0 0;
+  font-weight: bold;
+}
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  overflow: hidden; /* For rounded corners */
+  margin-bottom: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5); /* 3D pop effect */
+}
+
+th {
+  background-color: var(--accent-color);
+  color: #000000;
+  padding: 15px;
+  font-size: 1.1em;
+  text-align: center;
+}
+
+td {
+  padding: 15px;
+  border: 1px solid #333333;
+  vertical-align: middle;
+}
+
+td table {
+  box-shadow: none;
+  margin-bottom: 0;
+}
+
+td table th {
+  background-color: #2a2a2a; /* Dark gray for inner headers */
+  color: var(--accent-color); /* Yellow text */
+}
+
+
+.table-responsive-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+}
+
+.data-table {
+  min-width: 800px;
+}
+
+
+@media (max-width: 768px) {
+  .widget-container {
+    flex-wrap: wrap; 
+  }
+  .widget-card {
+    flex: 1 1 45%; 
+  }
+}
+
+@media (max-width: 480px) {
+  .widget-container {
+    flex-direction: column; 
+  }
+  .widget-card {
+    flex: 1 1 100%; 
+  }
+  .main-menu ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+}
+
+/* =========================================
+   7. FORM STYLING (For the Review Form)
+   ========================================= */
+form {
+  background-color: var(--card-bg);
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 600px;
+  margin: 20px 0;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+fieldset {
+  border: 1px solid var(--accent-color);
+  border-radius: 5px;
+}
+
+legend {
+  color: var(--accent-color);
+  font-weight: bold;
+  padding: 0 10px;
+}
+
+input[type="text"], 
+input[type="date"], 
+input[type="number"], 
+select, 
+textarea {
+  width: 90%;
+  padding: 10px;
+  margin-top: 5px;
+  background-color: #2a2a2a; /* Darker grey for inputs */
+  color: #ffffff;
+  border: 1px solid #444;
+  border-radius: 4px;
+}
+
+input[type="submit"] {
+  background-color: var(--accent-color);
+  color: #000;
+  font-weight: bold;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+input[type="submit"]:hover {
+  background-color: #d4aa00; /* Darker yellow */
+}
+
+/* Make borders red when inputs are wrong */
+.error-border {
+  border: 2px solid red !important;
+  box-shadow: 0 0 8px rgba(255, 0, 0, 0.6) !important;
+}
+
+/* =========================================
+   8. CAROUSEL STYLING (Dashboard)
+   ========================================= */
+.carousel-container {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  height: 450px;
+  margin: 20px auto;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.7);
+  border: 2px solid var(--accent-color);
+}
+
+/* The slide background image */
+.carousel-slide {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.5s ease-in-out; /* Smooth fade when switching */
+  display: flex;
+  align-items: flex-end; /* Pushes the text overlay to the bottom */
+}
+
+/* The clickable text bar at the bottom */
+.carousel-content {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.8); /* Dark overlay so text is readable */
+  color: #fff;
+  text-decoration: none;
+  padding: 20px;
+  text-align: center;
+  transition: background 0.3s;
+}
+
+.carousel-content:hover {
+  background: rgba(245, 197, 24, 0.95); /* IMDb Yellow glow on hover! */
+  color: #000;
+}
+
+.carousel-content h3 {
+  margin: 0;
+  font-size: 1.6em;
+}
+
+/* The < and > Buttons */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%); /* Perfectly centers them vertically */
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  font-size: 2.5em;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.carousel-btn:hover {
+  background-color: var(--accent-color);
+  color: black;
+}
+
+.prev-btn { left: 10px; }
+.next-btn { right: 10px; }
+
+/* =========================================
+   9. TABLE SORTING STYLES (JavaScript triggers these)
+   ========================================= */
+/* Makes the user's mouse turn into a clicking hand over headers */
+th.sortable {
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+/* Lights up the header when hovered so they know it's clickable */
+th.sortable:hover {
+  background-color: #d4aa00; 
+}
+
+/* JS will add these classes to show the arrows! */
+th.sortable.asc::after {
+  content: " ▲";
+  font-size: 0.8em;
+}
+
+th.sortable.desc::after {
+  content: " ▼";
+  font-size: 0.8em;
+}
+
+/* Special styling so the vertical table left-column headers match the top ones */
+.vertical-header {
+  background-color: var(--accent-color);
+  color: #000000;
+  font-weight: bold;
+}
+
+/* =========================================
+   10. COLLAPSIBLE LISTS
+   Requirement Check: Hide sublists + visual indicators
+   ========================================= */
+
+/* 1. Hide sub-lists by default */
+.collapsible-list .expandable ul, 
+.collapsible-list .expandable ol {
+  display: none;
+  margin-top: 10px;
+}
+
+/* 2. Style the parent items that can expand */
+.expandable {
+  cursor: pointer;
+  list-style-type: none; /* We'll use our own icons instead */
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+/* 3. The Visual Indicator (The Triangle) */
+.expandable::before {
+  content: "▶ "; /* Collapsed state */
+  color: var(--accent-color);
+  display: inline-block;
+  margin-right: 5px;
+  transition: transform 0.3s;
+}
+
+/* 4. When the list is "active", show the sub-list (Increased Specificity) */
+.collapsible-list .expandable.active > ul, 
+.collapsible-list .expandable.active > ol {
+  display: block !important;
+}
+
+/* 5. Rotate the triangle when open */
+.collapsible-list .expandable.active::before {
+  content: "▼ ";
+}
+
+/* =========================================
+   11. MOVIE TRIVIA STYLING (Original Functionality)
+   ========================================= */
+
+.trivia-section {
+    margin-top: 40px;
+    padding-bottom: 40px;
+}
+
+.trivia-card {
+    background-color: var(--card-bg);
+    border: 2px solid var(--accent-color);
+    border-radius: 12px;
+    padding: 25px;
+    max-width: 700px;
+    margin: 0 auto;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+}
+
+/* Part 1: Score Header */
+.trivia-header {
+    display: flex;
+    justify-content: space-around;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #bbb;
+}
+
+.stat-value {
+    color: var(--accent-color);
+    margin-left: 5px;
+    font-size: 1.3em;
+}
+
+/* Part 2: The Question area */
+.question-container {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.question-text {
+    font-size: 1.4em;
+    line-height: 1.4;
+    font-style: italic;
+    color: var(--text-main);
+}
+
+/* Part 3: Answer Options Grid */
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two columns */
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+/* Styling for the dynamically generated answer buttons */
+.option-btn {
+    background-color: #2a2a2a;
+    color: white;
+    border: 1px solid #444;
+    padding: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.2s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+    background-color: #3a3a3a;
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.option-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Part 4: Feedback States */
+.trivia-feedback {
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.correct-flash {
+    background-color: rgba(40, 167, 69, 0.2);
+    color: #28a745;
+    border: 1px solid #28a745;
+}
+
+.wrong-flash {
+    background-color: rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+    border: 1px solid #dc3545;
+}
+
+/* Buttons for Start/Next */
+.trivia-controls {
+    display: flex;
+    justify-content: center;
+}
+
+.main-trivia-btn {
+    background-color: var(--accent-color);
+    color: black;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.main-trivia-btn:hover {
+    background-color: #d4aa00;
+}
+
+/* Utility classes */
+.hidden {
+    display: none !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .options-grid {
+        grid-template-columns: 1fr; /* Stack answers on small screens */
+    }
+}

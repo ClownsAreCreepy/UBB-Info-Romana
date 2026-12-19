@@ -1,0 +1,112 @@
+:root {
+  --primary-color: #f5c518; /* IMDb Yellow */
+  --bg-dark: #121212;
+  --text-light: #ffffff;
+  --input-bg: #f9f9f9;
+  --focus-color: #4da6ff;
+  --spacing-md: 15px;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  margin: 0;
+  padding: 0;
+}
+
+.main-menu {
+  background-color: #000000;
+  padding: var(--spacing-md);
+  border-bottom: 3px solid var(--primary-color);
+}
+
+.main-menu ul {
+  /*It forces the list items into a perfect horizontal row */
+  display: flex; 
+  flex-direction: row;
+  justify-content: center; /* Centers the menu items */
+  gap: 30px; /* Puts space between the links */
+  list-style-type: none; /* Removes the bullet points */
+  margin: 0;
+  padding: 0;
+}
+
+/* Links inside the menu */
+.main-menu ul li a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px;
+  padding: 5px 10px;
+  transition: color 0.3s;
+}
+
+/* Changes color when you hover over the link */
+.main-menu ul li a:hover {
+  color: var(--primary-color);
+}
+
+form {
+  background-color: #1e1e1e;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 500px;
+  margin: 20px auto; /* Centers the form on the page */
+}
+
+fieldset {
+  border: 1px solid var(--primary-color);
+  border-radius: 5px;
+}
+
+legend {
+  color: var(--primary-color);
+  font-weight: bold;
+  padding: 0 10px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+  width: 90%;
+  padding: 10px;
+  margin-top: 5px;
+  background-color: var(--input-bg);
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--focus-color);
+  box-shadow: 0 0 8px rgba(77, 166, 255, 0.5);
+}
+
+input[type="submit"] {
+  background-color: var(--primary-color);
+  color: #000;
+  font-weight: bold;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+input[type="submit"]:hover {
+  background-color: #e0b416;
+}
+
+/* Make borders red when inputs are wrong */
+.error-border {
+  border: 2px solid red !important;
+  box-shadow: 0 0 8px rgba(255, 0, 0, 0.6) !important;
+}

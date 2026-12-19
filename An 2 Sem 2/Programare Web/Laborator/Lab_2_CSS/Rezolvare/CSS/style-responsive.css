@@ -1,0 +1,146 @@
+:root {
+  --bg-color: #121212;
+  --text-main: #ffffff;
+  --card-bg: #1e1e1e;
+  --nav-bg: #000000;
+  --accent-color: #f5c518;
+  --spacing: 20px;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+}
+
+main, div {
+  padding: var(--spacing);
+  max-width: 1200px;
+  margin: 0 auto; 
+}
+
+.main-menu {
+  background-color: var(--nav-bg);
+  padding: 15px;
+  border-bottom: 3px solid var(--accent-color);
+}
+
+.main-menu ul {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-menu ul li a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px;
+  padding: 10px;
+  transition: color 0.3s;
+}
+
+.main-menu ul li a:hover {
+  color: var(--accent-color);
+}
+
+
+.widget-container {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing);
+  justify-content: space-between;
+}
+
+.widget-card {
+  background-color: var(--card-bg);
+  padding: 20px;
+  border-radius: 8px;
+  flex: 1;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  border-top: 4px solid var(--accent-color);
+}
+
+.widget-number {
+  font-size: 2.5em;
+  color: var(--accent-color);
+  margin: 10px 0 0 0;
+  font-weight: bold;
+}
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  overflow: hidden; /* For rounded corners */
+  margin-bottom: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5); /* 3D pop effect */
+}
+
+th {
+  background-color: var(--accent-color);
+  color: #000000;
+  padding: 15px;
+  font-size: 1.1em;
+  text-align: center;
+}
+
+td {
+  padding: 15px;
+  border: 1px solid #333333;
+  vertical-align: middle;
+}
+
+td table {
+  box-shadow: none;
+  margin-bottom: 0;
+}
+
+td table th {
+  background-color: #2a2a2a; /* Dark gray for inner headers */
+  color: var(--accent-color); /* Yellow text */
+}
+
+
+.table-responsive-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+}
+
+.data-table {
+  min-width: 800px;
+}
+
+
+@media (max-width: 768px) {
+  .widget-container {
+    flex-wrap: wrap; 
+  }
+  .widget-card {
+    flex: 1 1 45%; 
+  }
+}
+
+@media (max-width: 480px) {
+  .widget-container {
+    flex-direction: column; 
+  }
+  .widget-card {
+    flex: 1 1 100%; 
+  }
+  .main-menu ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+}

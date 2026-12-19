@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <title>IMDb 2</title>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/x-icon" href="../Images/favicon.ico">
+  <link rel="stylesheet" href="../CSS/style-horizontal.css">
+</head>
+<body>
+
+  <h1>Loghează-te în IMDb 2!</h1>
+    
+  <form id="loginForm" action="Main.html">
+    <fieldset>
+      <legend>Credențiale:</legend>
+      <label>E-mail:</label>
+      <input type="text" id="loginEmail"><br><br>
+      <label>Parolă:</label>
+      <input type="password" size=50 maxlength=50 id="loginPassword"><br><br>
+      <input type="checkbox" id="Remember" checked>
+      <label for="Remember">Ține-mă minte!</label><br><br>
+      <input type="submit" value="Log in">
+    </fieldset>
+  </form>
+  
+  <br><br>
+  <p>Or, if you don't have an account</p>
+  <br><br>
+  
+  <h1>Crează cont pentru IMDb 2!</h1>
+  
+  <form id="signupForm" action="Main.html">
+    <fieldset>
+      <legend>Credențiale:</legend>
+      <label>Prenume:</label>
+      <input type="text" value="John" readonly><br><br>
+        
+      <label>Nume:</label>
+      <input type="text" value="Doe" id="lastName"><br><br>
+
+      <label>Vârstă:</label>
+      <input type="number" step="3" max="90" min="9" id="ageInput"><br><br>
+      
+      <label>Gen:</label>
+      <select id="genderSelect">
+        <option value="barbat" selected>Bărbat</option>
+        <option value="femeie">Femeie</option>
+        <option value="non-binar">Non-binar</option>
+        <option value="ascuns">Prefer să nu zic</option>
+      </select><br><br>
+          
+      <label>Nume de utilizator:</label>
+      <input type="text" id="username"><br><br>
+
+      <label>E-mail:</label>
+      <input type="text" id="email"><br><br>
+
+      <label>Parolă:</label>
+      <input type="password" size=50 maxlength=50 id="password"><br><br>
+          
+      <label>De ce îți plac filmele?</label><br>
+      <textarea rows="10" cols="30" id="feedback">Mă fac să râd</textarea><br><br>
+          
+      <label>Preferi filmele sau serialele?(Trebuie aleasă doar una!)</label><br>
+      <input type="radio" name="pref" value="filme">
+      <label>Filme</label>
+      <input type="radio" name="pref" value="seriale">
+      <label>Seriale</label><br><br>
+                   
+      <label>Ce tipuri de filme îți plac?</label><br>
+      <select size="4" multiple id="movieSelect">
+        <option>Acțiune</option>
+        <option>Comedie</option>
+        <option>Horror</option>
+        <option>Thriller</option>
+        <option id="romanticOption">Romantic</option>
+        <option>Aventura</option>
+        <option>Musical</option>
+      </select><br><br>
+          
+      <input type="checkbox">
+      <label>Ține-mă minte!</label><br><br>
+          
+      <input type="checkbox" disabled>
+      <label>Termenii și condițiile (Indisponibil)</label><br><br>
+          
+      <input type="submit" value="Sign in">
+    </fieldset>
+  </form>  
+  
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../JavaScript/login-logic.js"></script>
+</body>
+
+</html>
+

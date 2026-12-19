@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="524.0" prefWidth="795.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.AdminController">
+   <children>
+      <TableView fx:id="tableParticipantsByTeam" layoutX="294.0" layoutY="77.0" prefHeight="207.0" prefWidth="208.0">
+        <columns>
+          <TableColumn fx:id="columnTableParticipantsByTeamName" prefWidth="85.19999694824219" text="Name" />
+          <TableColumn fx:id="columnTableParticipantsByTeamEngineCapacity" prefWidth="110.8000259399414" text="Engine Capacity" />
+        </columns>
+      </TableView>
+      <TableView fx:id="tableRaces" layoutX="23.0" layoutY="77.0" prefHeight="207.0" prefWidth="234.0">
+        <columns>
+          <TableColumn fx:id="columnTableRacesRaceId" prefWidth="75.0" text="RaceId" />
+          <TableColumn fx:id="columnTableRacesEngineCapacity" prefWidth="75.0" text="EngineCapacity" />
+            <TableColumn fx:id="columnTableRacesNoParticipants" prefWidth="75.0" text="No. Participants" />
+        </columns>
+      </TableView>
+      <ComboBox fx:id="comboBoxSelectEngine" layoutX="23.0" layoutY="31.0" prefHeight="26.0" prefWidth="142.0" promptText="Select engine" />
+      <TextField fx:id="textFieldSearchTeam" layoutX="294.0" layoutY="31.0" prefHeight="26.0" prefWidth="142.0" promptText="Search Team" />
+      <Button layoutX="450.0" layoutY="32.0" mnemonicParsing="false" onAction="#onSearch" text="Search" />
+      <TextField fx:id="textFieldId" disable="true" layoutX="615.0" layoutY="32.0" promptText="Id" />
+      <TextField fx:id="textFieldEngineCapacity" disable="true" layoutX="615.0" layoutY="69.0" promptText="EngineCapacity" />
+      <TextField fx:id="textFieldName" layoutX="615.0" layoutY="108.0" promptText="Name" />
+      <TextField fx:id="textFieldCNP" layoutX="615.0" layoutY="143.0" promptText="CNP" />
+      <TextField fx:id="textFieldRaceId" disable="true" layoutX="615.0" layoutY="181.0" promptText="RaceId" />
+      <ComboBox fx:id="comboBoxSelectTeam" layoutX="614.0" layoutY="218.0" prefWidth="150.0" promptText="SelectTeam" />
+      <Button layoutX="614.0" layoutY="256.0" mnemonicParsing="false" onAction="#onAdd" text="Add" />
+      <Button layoutX="710.0" layoutY="258.0" mnemonicParsing="false" onAction="#onUpdate" text="Update" />
+      <Button layoutX="605.0" layoutY="469.0" mnemonicParsing="false" onAction="#onLogIn" text="LogIn" />
+      <Button layoutX="699.0" layoutY="469.0" mnemonicParsing="false" onAction="#onLogOut" text="LogOut" />
+      <TextField fx:id="textFieldUsername" layoutX="605.0" layoutY="390.0" promptText="username" />
+<!--      <TextField fx:id="textFieldPassword" layoutX="605.0" layoutY="423.0" promptText="password" />-->
+      <TableView fx:id="tablePartcipantsByRace" layoutX="23.0" layoutY="303.0" prefHeight="200.0" prefWidth="234.0">
+        <columns>
+          <TableColumn fx:id="columnTableParticipantsByRaceName" prefWidth="100.20001411437988" text="Name" />
+          <TableColumn fx:id="columnTableParticipantsByRacceEngineCapacity" prefWidth="121.39998626708984" text="EngineCapacity" />
+        </columns>
+      </TableView>
+      <Button layoutX="205.0" layoutY="31.0" mnemonicParsing="false" onAction="#onShow" text="Show" />
+      <Label fx:id="logedMessage" layoutX="614.0" layoutY="365.0" text="You are not logged in" />
+      <Label layoutX="594.0" layoutY="36.0" text="Id" />
+      <Label layoutX="523.0" layoutY="73.0" text="EngineCapacity" />
+      <Label layoutX="571.0" layoutY="112.0" text="Name" />
+      <Label layoutX="573.0" layoutY="147.0" text="CNP" />
+      <Label layoutX="567.0" layoutY="185.0" text="RaceId" />
+      <Label layoutX="571.0" layoutY="222.0" text="Team" />
+      <PasswordField fx:id="textFieldPassword" layoutX="605.0" layoutY="423.0" promptText="password" />
+   </children>
+</AnchorPane>

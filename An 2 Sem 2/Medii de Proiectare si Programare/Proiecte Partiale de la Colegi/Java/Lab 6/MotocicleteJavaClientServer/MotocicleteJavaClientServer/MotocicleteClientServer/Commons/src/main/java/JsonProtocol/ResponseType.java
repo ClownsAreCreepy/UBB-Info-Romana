@@ -1,0 +1,13 @@
+package JsonProtocol;
+
+public enum ResponseType {
+    OK,
+    ERROR,
+    LOGIN_SUCCESS,
+    RETURN_TEAMS,
+    RETURN_ENGINE_CAPACITIES,
+    RETURN_RACES_BY_CAPACITY,
+    RETURN_TEAM_BY_NAME,
+    SAVED_PARTICIPANT,
+    UPDATED_PARTICIPANT;
+}

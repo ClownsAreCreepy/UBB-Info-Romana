@@ -1,0 +1,39 @@
+h2 {
+    text-align: center;
+    color: #231A40;
+    font-size: xx-large;
+    display: inline-block;
+}
+
+h3 {
+    color: #231A40;
+    display: inline-block;
+}
+
+.table {
+    position: relative;
+    left: 25%;
+    width: 50%;
+    margin: 3% 0 3% 0;
+    border-style: solid;
+    border-color: black;
+    border-radius: 10px;
+    color: #231A40;
+}
+
+.table th {
+    font-size: large;
+    padding-bottom: 3%;
+}
+
+.table td{ 
+    text-align: center;
+}
+
+button, input[type="submit"] {
+    border-radius: 5px; 
+    border-style: solid;
+    border-color: #231A40;
+    background-color: #AAB079;
+    font-size: medium;
+}

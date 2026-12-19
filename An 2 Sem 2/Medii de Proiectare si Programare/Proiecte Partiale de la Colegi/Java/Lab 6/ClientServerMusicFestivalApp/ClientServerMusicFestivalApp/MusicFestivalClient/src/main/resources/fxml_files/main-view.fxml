@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.MainController"
+            prefHeight="600.0" prefWidth="1400.0">
+    <children>
+            <Button fx:id="logoutButton" text="Logout" style="-fx-background-color: tomato" prefWidth="125" prefHeight="50" onAction="#onLogoutClick" layoutX="1050" layoutY="500"/>
+
+            <TableView fx:id="mainShowTableView" layoutX="30" layoutY="30" prefHeight="250" prefWidth="600">
+                <columns>
+                    <TableColumn fx:id="artistNameTableColumn" prefWidth="75" text="Artist" />
+                    <TableColumn fx:id="dateTableColumn" prefWidth="75" text="Data" />
+                    <TableColumn fx:id="locationTableColumn" prefWidth="75" text="Locatie" />
+                    <TableColumn fx:id="numberOfAvailableSeatsColumn" prefWidth="75" text="Locuri valabile" />
+                    <TableColumn fx:id="numberOfTakenSeatsColumn" prefWidth="75" text="Locuri ocupate" />
+                </columns>
+            </TableView>
+
+            <TableView fx:id="saleTableView" layoutX="30" layoutY="300" prefHeight="250" prefWidth="600">
+                <columns>
+                    <TableColumn fx:id="showIdTableColumn" prefWidth="75" text="Id show" />
+                    <TableColumn fx:id="clientNameTableColumn" prefWidth="75" text="Nume client" />
+                    <TableColumn fx:id="numberOfSeatsTableColumn" prefWidth="75" text="Numar locuri" />
+                </columns>
+            </TableView>
+
+            <TableView fx:id="filteredShowTableView" layoutX="650" layoutY="100" prefWidth="350" prefHeight="400">
+                <columns>
+                    <TableColumn fx:id="filteredArtistTableColumn" text="Artist"/>
+                    <TableColumn fx:id="filteredLocationTableColumn" text="Locatie"/>
+                    <TableColumn fx:id="filteredHourTableColumn" text="Ora incepere"/>
+                    <TableColumn fx:id="filteredNumberOfAvailableSeatsTableColumn" text="Locuri valabile"/>
+                </columns>
+            </TableView>
+            <DatePicker fx:id="filterByDateDatePicker" layoutY="550" layoutX="700"/>
+
+            <Label fx:id="buyTicketLabel" text="Cumparare bilet nou" layoutX="1050" layoutY="30"/>
+            <GridPane fx:id="buyTicketGridPane" layoutX="1050" layoutY="100">
+                <Label fx:id="clientNameLabel" text="Nume client" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                <TextField fx:id="clientNameTextField" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                <Label fx:id="nunmberOfSeatsLabel" text="Numar locuri" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                <TextField fx:id="numberOfSeatsTextField" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+            </GridPane>
+            <Button fx:id="buyTicketButton" text="Efectuare tranzactie" layoutY="250" layoutX="1050" onAction="#onBuyTicketClick" />
+
+            <Label fx:id="modifySaleLabel" text="Modificare tranzactie" layoutX="1050" layoutY="330"/>
+            <Label fx:id="updateNumberOfSeatsLabel" text="Numar nou de locuri" layoutX="1050" layoutY="380" />
+            <TextField fx:id="updateNumberOfSeatsTextField" layoutY="380" layoutX="1200" />
+            <Button fx:id="updateNumberOfSeatsButton" text="Modificare" layoutX="1050" layoutY="450" onAction="#onUpdateTicketClick"/>
+    </children>
+</AnchorPane>
