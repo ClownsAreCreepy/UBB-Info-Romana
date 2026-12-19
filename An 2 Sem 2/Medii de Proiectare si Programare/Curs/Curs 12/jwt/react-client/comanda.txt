@@ -1,0 +1,5 @@
+//rulare aplicatie web
+//in consola
+cd react-client
+//pornire aplicatie
+npm run dev

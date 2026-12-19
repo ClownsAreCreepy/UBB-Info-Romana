@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package Networking.protocol;
+option java_package = "generated";
+
+message ProtoUser {
+  int64 id = 1;
+  string username = 2;
+}
+
+message ProtoGame {
+  int64 id = 1;
+  string status = 2; // Placeholder
+}
+
+message Request {
+  enum Type {
+    Unknown = 0;
+    Login = 1;
+    Logout = 2;
+    GetGames = 3;
+    UpdateGame = 4;
+  }
+
+  Type type = 1;
+  ProtoUser user = 2;
+  ProtoGame game = 3;
+  string username = 4;
+}
+
+message Response {
+  enum Type {
+    Unknown = 0;
+    Ok = 1;
+    Error = 2;
+    Login = 3;
+    GetGames = 4;
+    UpdateGame = 5;
+  }
+
+  Type type = 1;
+  string errorMessage = 2;
+  ProtoUser user = 3;
+  repeated ProtoGame games = 4;
+  ProtoGame updatedGame = 5;
+}

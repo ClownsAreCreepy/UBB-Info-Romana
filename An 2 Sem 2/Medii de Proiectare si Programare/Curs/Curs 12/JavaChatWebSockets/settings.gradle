@@ -1,0 +1,5 @@
+rootProject.name = 'JavaChatWebSockets'
+include 'persistence'
+include 'rest-services'
+include 'model'
+
