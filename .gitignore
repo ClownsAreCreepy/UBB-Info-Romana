@@ -25,7 +25,11 @@ __pycache__/
 .venv/
 
 # specific files:
+# git repos (can add them later)
 ISS_PayUp/
 lab-1-ClownsAreCreepy/
+AI-StudyGuide/
+#size
 gpt2-english-poet/
 gpt2-romanian-poet/
+
