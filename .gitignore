@@ -23,3 +23,6 @@ temp/
 node_modules/
 __pycache__/
 .venv/
+
+# specific files:
+ISS_PayUp/
